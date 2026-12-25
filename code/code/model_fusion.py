@@ -15,11 +15,7 @@ class CommentGenerator_fusion(nn.Module):
         #self.music_encoder = CNNSA().cuda()
 
         self.device = torch.device(torch.device("cuda" if torch.cuda.is_available() else "cpu"))
-<<<<<<< HEAD
         self.music_encoder = CNNSA().to(self.device)
-=======
-        self.music_encoder = CNNSA().to(device)
->>>>>>> 8468cab (cuda/cpu)
 
         self.music_encoder.load_state_dict(torch.load(model_path))
 
@@ -66,7 +62,7 @@ class CommentGenerator_fusion(nn.Module):
         #                   # labels
         #                   )
         
-        output = self.bart(input_ids=encoded_input['input_ids'].to(self.device)),
+        output = self.bart(input_ids=encoded_input['input_ids'].to(self.device),
                            attention_mask=encoded_input['attention_mask'].to(self.device),
                            labels=labels['input_ids'].to(self.device),
                            music_features=music_features
