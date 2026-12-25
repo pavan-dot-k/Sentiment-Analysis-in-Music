@@ -153,7 +153,7 @@ class CNNSA(nn.Module):
         data = torch.stack(wav_list, dim=0)
 
         # to spectrogram
-        spectrogram = self.spec(data.cuda())
+        spectrogram = self.spec(data.to(next(self.parameters()).device))
 
         return spectrogram
 
